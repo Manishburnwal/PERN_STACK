@@ -1,0 +1,66 @@
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build files
+dist/
+build/
+.next/
+out/
+
+# Prisma
+# Keep schema.prisma and migrations tracked
+# Ignore generated Prisma client only if generated locally
+# (usually inside node_modules, already ignored)
+prisma/generated/
+
+# Database files
+*.sqlite
+*.db
+*.dump
+
+# PostgreSQL local data
+postgres-data/
+pgdata/
+
+# React / Vite
+.vite/
+coverage/
+
+# Cache and temporary files
+.cache/
+.parcel-cache/
+tmp/
+temp/
+*.tmp
+
+# Docker volumes
+.docker/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+*.swp
+*.swo
+
+# Debug
+*.pid
+*.seed
+*.pid.lock
