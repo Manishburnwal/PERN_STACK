@@ -29,3 +29,22 @@ export const getProducts = async (req,res)=>{
         return res.status(500).json({message:"failed to get products"})
     }
 }
+
+
+export const getProductById = async (req,res)=>{
+    try {
+        const id = Number(req.params.id)
+        const product = await prisma.product.findUnique({
+            where:{
+                id
+            }
+        })
+        if(!product){
+            return res.status(400).json({message:"product not found"})
+        }
+        return res.status(200).json(product)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"failed to get product"})
+    }
+}
