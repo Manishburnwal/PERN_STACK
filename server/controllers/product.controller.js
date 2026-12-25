@@ -18,3 +18,14 @@ export const createProduct = async (req,res)=>{
         return res.status(500).json({message:"create product error"})
     }
 }
+
+
+export const getProducts = async (req,res)=>{
+    try {
+        const products = await prisma.product.findMany()
+        return res.status(200).json(products)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"failed to get products"})
+    }
+}
