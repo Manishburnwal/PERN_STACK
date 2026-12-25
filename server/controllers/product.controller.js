@@ -60,15 +60,35 @@ export const updateProduct = async (req,res)=>{
                 name, price: price === undefined ? undefined : Number(price)
             }
         })
-        if(!product){
-            return res.status(400).json({message:"product not found"})
-        }
         return res.status(200).json({
             message:"product updated",
             product
         })
     } catch (error) {
         console.log(error)
+        if(error.code === "P2025"){
+            return res.status(500).json({message:"product not found"})
+        }
         return res.status(500).json("failed to update product")
+    }
+}
+
+
+export const deleteProduct = async (req,res)=>{
+    try {
+        const id = Number(req.params.id)
+        const product = await prisma.product.delete({
+            where:{id}
+        })
+
+        return res.status(200).json({
+            message:"product deleted", product
+        })
+    } catch (error) {
+        console.log(error)
+        if(error.code === "P2025"){
+            return res.status(500).json({message:"product not found"})
+        }
+        return res.status(500).json("failed to delete product")
     }
 }
