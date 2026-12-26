@@ -97,13 +97,19 @@ export const deleteProduct = async (req,res)=>{
 export const filterProduct = async (req,res)=>{
     try {
         const minPrice = Number(req.query.price) || 0;
-
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 6;
         const products = await prisma.product.findMany({
             where:{
                 price:{
-                    gt: minPrice
+                    gte: minPrice
                 }
-            }
+            },
+            orderBy:{
+                price:"asc"
+            },
+            skip:(page-1)*limit,
+            take:limit
         })
 
         return res.status(200).json(products)
@@ -113,3 +119,5 @@ export const filterProduct = async (req,res)=>{
         return res.status(500).json("failed to filter products")
     }
 }
+
+
