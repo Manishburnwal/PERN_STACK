@@ -164,3 +164,30 @@ export const updateProductCategories = async (req,res)=>{
         return res.status(500).json({message:"Failed to add product's categories"})
     }
 }
+
+
+export const getProductStats = async (req,res)=>{
+    try {
+        const stats = await prisma.product.aggregate({
+            _count:{
+                id:true
+            },
+            _avg:{
+                price:true
+            },
+            _max:{
+                price:true
+            },
+            _min:{
+                price:true
+            },
+            _sum:{
+                price:true
+            }
+        })
+        return res.status(200).json(stats)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"failed to fetch stats"})
+    }
+}
