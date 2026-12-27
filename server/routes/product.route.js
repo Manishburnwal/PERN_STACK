@@ -1,5 +1,5 @@
 import express from "express"
-import { createCategory, createProduct, deleteProduct, filterProduct, getProductById, getProducts, updateProduct } from "../controllers/product.controller.js"
+import { createCategory, createProduct, deleteProduct, filterProduct, getProductById, getProducts, updateProduct, updateProductCategories } from "../controllers/product.controller.js"
 
 const productRouter = express.Router()
 
@@ -10,5 +10,6 @@ productRouter.put("/update/:id",updateProduct)
 productRouter.delete("/delete/:id",deleteProduct)
 productRouter.get("/filter",filterProduct)
 productRouter.post("/create-category",createCategory)
+productRouter.put("/update-categories",updateProductCategories)
 
 export default productRouter

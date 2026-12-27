@@ -136,3 +136,31 @@ export const createCategory = async (req,res)=>{
         return res.status(500).json({message:"Failed to add category"})
     }
 }
+
+
+export const updateProductCategories = async (req,res)=>{
+    try {
+        const {productId, categoryIds} = req.body
+        if(!productId || !categoryIds){
+            return res.status(400).json({message:"CategoryIds and productId are required"})
+        }
+        const product = await prisma.product.update({
+            where:{
+                id:Number(productId)
+            },
+            data:{
+                categories:{
+                    connect: categoryIds.map((id)=>({
+                        id:Number(id)
+                    }))
+                },
+            },
+            include:{
+                categories:true
+            }
+        })
+        return res.status(200).json(product)
+    } catch (error) {
+        return res.status(500).json({message:"Failed to add product's categories"})
+    }
+}
