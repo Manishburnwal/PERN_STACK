@@ -18,6 +18,23 @@ export const createUser = async (req,res)=>{
     }
 }
 
+
+export const getUsersWithOrders = async (req,res)=>{
+    try {
+        const users = await prisma.user.findMany({
+            include:{
+                order:true
+            }
+        })
+        return res.status(200).json(users)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"Failed to fetch users"})
+    }
+}
+
+
+
 export const createProfile = async (req,res)=>{
     try {
         const {bio,userId} = req.body
@@ -40,3 +57,19 @@ export const createProfile = async (req,res)=>{
         return res.status(500).json({message:"Failed to create profile"})
     }
 }
+
+
+export const getUsersWithProfile = async (req,res)=>{
+    try {
+        const users = await prisma.user.findMany({
+            include:{
+                profile:true
+            }
+        })
+        return res.status(200).json(users)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"Failed to fetch users"})
+    }
+}
+

@@ -24,16 +24,3 @@ export const createOrder = async (req,res)=>{
 }
 
 
-export const getUsersWithOrders = async (req,res)=>{
-    try {
-        const users = await prisma.user.findMany({
-            include:{
-                order:true
-            }
-        })
-        return res.status(200).json(users)
-    } catch (error) {
-        console.log(error)
-        return res.status(500).json({message:"Failed to fetch users"})
-    }
-}
