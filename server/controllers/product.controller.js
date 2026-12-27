@@ -121,3 +121,18 @@ export const filterProduct = async (req,res)=>{
 }
 
 
+export const createCategory = async (req,res)=>{
+    try {
+        const {name} = req.body;
+        if(!name){
+            return res.status(400).json({message:"Category name is required"})
+        }
+        const category = await prisma.category.create({
+            data:{name}
+        })
+        return res.status(201).json({message:"Category added", category})
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"Failed to add category"})
+    }
+}
