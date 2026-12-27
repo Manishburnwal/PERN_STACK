@@ -17,3 +17,26 @@ export const createUser = async (req,res)=>{
         return res.status(500).json({message:"Failed to create user"})
     }
 }
+
+export const createProfile = async (req,res)=>{
+    try {
+        const {bio,userId} = req.body
+        if(!bio || !userId){
+            return res.status(400).json({message:"bio and userId are required"})
+        }
+        const profile = await prisma.profile.create({
+            data:{
+                bio,
+                user:{
+                    connect:{
+                        id:userId
+                    }
+                }
+            }
+        })
+        return res.status(201).json(profile)
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({message:"Failed to create profile"})
+    }
+}
